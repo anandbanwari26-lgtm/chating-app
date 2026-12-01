@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>साथ — निजी चैट और कॉल</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="साथ होम"><span class="brand-icon">s</span> साथ</a>
+      <span class="no-account"><span class="live-dot"></span> बिना लॉगिन</span>
+    </header>
+
+    <section id="welcome" class="welcome">
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="face face-one">अ</div><div class="face face-two">✳</div>
+        <span class="spark spark-one">✦</span><span class="spark spark-two">✳</span>
+      </div>
+      <div class="welcome-copy">
+        <p class="eyebrow">सिर्फ़ आप दोनों के लिए</p>
+        <h1>बातें, बस<br><span>आपस में।</span></h1>
+        <p class="intro">एक निजी कमरा बनाएँ और उसका लिंक अपने किसी खास इंसान को भेजें। कोई अकाउंट नहीं, कोई झंझट नहीं।</p>
+        <button id="createRoom" class="button button-dark">अपना कमरा बनाएँ <span aria-hidden="true">↗</span></button>
+        <div class="join-row">
+          <span>या मिला हुआ लिंक खोलें</span>
+          <form id="joinForm">
+            <label class="sr-only" for="roomInput">रूम लिंक या कोड</label>
+            <input id="roomInput" type="text" placeholder="लिंक या रूम कोड डालें" autocomplete="off">
+            <button class="button button-light" type="submit">जुड़ें</button>
+          </form>
+        </div>
+      </div>
+      <div class="feature-row">
+        <span><b>01</b> निजी चैट</span><span><b>02</b> वॉइस और वीडियो कॉल</span><span><b>03</b> फ़ोटो और वीडियो</span>
+      </div>
+    </section>
+
+    <section id="room" class="room hidden">
+      <aside class="room-sidebar">
+        <div class="room-label">आपका निजी कमरा</div>
+        <div class="room-code" id="roomCode">--------</div>
+        <p class="side-copy">लिंक सिर्फ़ उसी व्यक्ति को भेजें जिससे आप बात करना चाहते हैं।</p>
+        <button id="copyLink" class="button button-dark copy-button">लिंक कॉपी करें <span>↗</span></button>
+        <p id="copyStatus" class="copy-status" aria-live="polite"></p>
+
+        <div class="people">
+          <div class="room-label">इस कमरे में</div>
+          <div class="person"><span class="person-avatar me-avatar">मैं</span><span><strong>आप</strong><small>यहाँ मौजूद</small></span><i class="live-dot"></i></div>
+          <div class="person"><span id="friendAvatar" class="person-avatar friend-avatar">?</span><span><strong id="friendName">दोस्त का इंतज़ार</strong><small id="friendStatus">लिंक भेजकर बुलाएँ</small></span><i id="friendDot" class="live-dot waiting"></i></div>
+        </div>
+
+        <div class="calls">
+          <div class="room-label">कॉल शुरू करें</div>
+          <button id="audioCall" class="call-button" disabled><span class="call-icon">⌕</span> वॉइस कॉल</button>
+          <button id="videoCall" class="call-button" disabled><span class="call-icon">▣</span> वीडियो कॉल</button>
+          <button id="hangup" class="button button-stop hidden">कॉल समाप्त करें</button>
+        </div>
+        <button id="leaveRoom" class="leave-button">कमरे से बाहर जाएँ</button>
+      </aside>
+
+      <section class="conversation">
+        <header class="conversation-head">
+          <div><p class="eyebrow">आपकी बातचीत</p><h2>नमस्ते, कैसे हो?</h2></div>
+          <div id="connectionStatus" class="connection-status"><i></i><span>लिंक का इंतज़ार</span></div>
+        </header>
+        <div id="messages" class="messages" aria-live="polite">
+          <div class="empty-state"><span class="empty-icon">✳</span><p>यहाँ से आपकी बातचीत शुरू होती है।<br>अपने दोस्त को कमरे का लिंक भेजें।</p></div>
+        </div>
+        <div id="mediaStage" class="media-stage hidden">
+          <div class="video-card remote-card"><video id="remoteVideo" autoplay playsinline></video><div id="remotePlaceholder" class="video-placeholder">✳</div><span class="video-caption">दोस्त</span></div>
+          <div class="video-card local-card"><video id="localVideo" autoplay muted playsinline></video><span class="video-caption">आप</span></div>
+        </div>
+        <form id="messageForm" class="composer">
+          <label class="attach-button" title="फ़ोटो या वीडियो भेजें" for="fileInput">＋</label>
+          <input id="fileInput" type="file" accept="image/*,video/*" hidden>
+          <label class="sr-only" for="messageInput">मैसेज</label>
+          <input id="messageInput" type="text" maxlength="2000" placeholder="अपना मैसेज लिखें…" autocomplete="off">
+          <button class="send-button" type="submit" aria-label="मैसेज भेजें">↑</button>
+        </form>
+        <p class="privacy-foot">आपके मैसेज और मीडिया सीधे दोनों डिवाइस के बीच भेजे जाते हैं।</p>
+      </section>
+    </section>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <footer>दो लोगों की बातचीत के लिए बनाया गया <span>✳</span></footer>
+  </main>
+</body>
+</html>

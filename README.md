@@ -1,2 +1,18 @@
-# chating-app
-I built this chatting app to keep everyday communication simple and all in one place. You can **chat** instantly in real time, make **voice calls** or **video calls** with a tap, and **send photos** easily from your camera or gallery—making it quick and convenient to stay connected with family, friends, or teammates.
+# साथ — निजी चैट और कॉल
+
+## अपने कंप्यूटर पर चलाएँ
+
+1. इस फ़ोल्डर में Terminal खोलें।
+2. चलाएँ: `python -m http.server 8000`
+3. ब्राउज़र में `http://localhost:8000` खोलें।
+4. **अपना कमरा बनाएँ** दबाएँ और लिंक अपने दोस्त को भेजें।
+
+दोनों लोगों को एक ही समय पर कमरे का लिंक खोलना होगा। किसी खाते या पासवर्ड की ज़रूरत नहीं है।
+
+## ज़रूरी बातें
+
+- चैट और फ़ोटो/वीडियो सीधे दोनों डिवाइस के बीच भेजे जाते हैं; मीडिया की अधिकतम सीमा 20 MB है।
+- वॉइस और वीडियो कॉल के लिए माइक्रोफ़ोन/कैमरा की अनुमति और HTTPS ज़रूरी है। `localhost` पर स्थानीय परीक्षण भी किया जा सकता है।
+- दूसरे व्यक्ति के साथ इस्तेमाल के लिए इस फ़ोल्डर को HTTPS वाली static hosting पर प्रकाशित करें।
+- रूम लिंक पाने वाला व्यक्ति जुड़ सकता है। लिंक निजी रखें। कमरा तभी उपलब्ध है जब कमरा बनाने वाला पेज खुला रखे।
+- कनेक्शन शुरू करने के लिए ऐप PeerJS की सार्वजनिक signaling सेवा का उपयोग करता है; इंटरनेट आवश्यक है। कुछ नेटवर्कों में कॉल के लिए TURN सेवा की ज़रूरत पड़ सकती है।
